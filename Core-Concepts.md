@@ -95,3 +95,5 @@ graph TD
         PostUnPublished["Post{id}_Unpublished"]
 
 ```
+
+## Role Model
