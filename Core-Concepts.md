@@ -50,8 +50,48 @@ graph TD
     Role ==> Right
 ```
 
-## Example
-Let say we are handling rights over a blog with the following requirements:
+# Example
 
-* Roles:
-    * Administrator: has every right
+Let say we are handling rights over a blog with the following fuctional requirements:
+
+* Post states:
+    * **Draft**: 
+    ```mermaid
+    graph LR
+        Draft[Draft] -- publish --> Pub[Published]
+        Pub -- unpublish --> Unpub[Unpublished]
+        Unpub -- republish --> Pub
+
+    ```
+
+* Functional Roles:
+    * **Blog Administrator**: has every rights (create/view/edit/delete)
+    * **Blog Moderator**: has create/view/edit/publish/unpublish/republish rights on all blog posts
+    * **Blog Writer**: has create rights, can view all posts but can only edit and publish his own posts. He can't republish
+    * **Guest Writer**: has create rights, can view all published posts but can only edit his own posts
+    * **Blog Reader**: has view rights on all published posts
+
+## Rights
+
+* `createPost` : Can create a new post
+* `viewPost` : Can view a post
+* `editPost`: Can edit a post
+* `deletePost` : Can delete a post
+* `publishPost` : Can transition a post from draft to published statePost
+* `unpublishPost` : Can transition a post from published to unpublished state
+* `republishPost` : Can transition a post from unpublished to published
+
+## Scope model
+
+```mermaid
+graph TD
+    Blog[Blog] --> Post
+    Post["Post{id}"] --> PostDraft
+    Post["Post{id}"] --> PostPublished
+    Post["Post{id}"] --> PostUnPublished
+    subgraph States
+        PostDraft["Post{id}_Draft"]
+        PostPublished["Post{id}_Published"]
+        PostUnPublished["Post{id}_Unpublished"]
+
+```
