@@ -1,0 +1,4 @@
+    graph LR
+        Draft[Draft] -- publish --> Pub[Published]
+        Pub -- unpublish --> Unpub[Unpublished]
+        Unpub -- republish --> Pub

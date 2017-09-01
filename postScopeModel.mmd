@@ -1,0 +1,9 @@
+graph TD
+    Blog[Blog] --> Post
+    Post["Post{id}"] --> PostDraft
+    Post["Post{id}"] --> PostPublished
+    Post["Post{id}"] --> PostUnPublished
+    subgraph States
+        PostDraft["Post{id}_Draft"]
+        PostPublished["Post{id}_Published"]
+        PostUnPublished["Post{id}_Unpublished"]
