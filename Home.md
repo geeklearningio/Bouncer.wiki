@@ -150,7 +150,9 @@ Check if the current principal can read a blog post:
 
         [HttpGet("{id}")]
         public IActionResult Get(int id){
-            if (!this.authorizationClient.HasRightOnScopeAsync("viewPost", "Post1_Draft")) {
+            var post = GetPost();
+
+            if (!this.authorizationClient.HasRightOnScopeAsync("viewPost", $"Post{post.Id}_{post.State}")) {
                 return Forbidden("You don't have the rights to view this post.");
             } 
 
