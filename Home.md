@@ -15,7 +15,7 @@ graph LR
 
 A role is a set of **Rights**. 
 
->Note: This concept is technical and differs from functional roles as a product Owner might write them in the specification, see sample below.
+> Note: This concept is technical and differs from functional roles. See sample below.
 
 ## Scope
 
@@ -121,16 +121,16 @@ graph TD
 ## Functional Role Mapping
 
 * Administrator: 
-    * `PostDitcher`|`PostModerator`|`PostPublisher`|`PostCreator`|`PostEditor`|`PostReader` on Scope `Blog`
+    * `PostDitcher` | `PostModerator` | `PostPublisher` | `PostCreator` | `PostEditor` | `PostReader` on Scope `Blog`
 * Moderator:
-    * `PostModerator`|`PostPublisher`|`PostCreator`|`PostEditor`|`PostReader` on Scope `Blog`
+    * `PostModerator` | `PostPublisher` | `PostCreator` | `PostEditor` | `PostReader` on Scope `Blog`
 * Writer:
-    * `PostCreator`|`PostReader` on Scope `Blog`
-    * `PostEditor`|`PostPublisher` On all his `Post{id}` Scopes
+    * `PostCreator` | `PostReader` on Scope `Blog`
+    * `PostEditor` | `PostPublisher` On all his `Post{id}` Scopes
 * Guest Writer:
     * `PostCreator` on Scope `Blog`
     * `PostReader` on Scope `PostPublished`
-    * `PostEditor`|`PostReader` On all his `Post{id}` Scopes
+    * `PostEditor` | `PostReader` On all his `Post{id}` Scopes
 * Reader (Anonymous):
     * `PostReader` on Scope `PostPublished`
 
