@@ -1,9 +1,19 @@
 graph TD
     Blog[Blog] --> Post
-    Post["Post{id}"] --> PostDraft
-    Post["Post{id}"] --> PostPublished
-    Post["Post{id}"] --> PostUnPublished
-    subgraph States
-        PostDraft["Post{id}_Draft"]
-        PostPublished["Post{id}_Published"]
-        PostUnPublished["Post{id}_Unpublished"]
+
+
+
+    Post --> PostId
+
+
+
+    PostId["Post{id}"] --> PostIdDraft["Post{id}_Draft"]
+    PostId["Post{id}"] --> PostIdPublished["Post{id}_Published"]
+    PostId["Post{id}"] --> PostIdUnPublished["Post{id}_Unpublished"]
+
+    Post --> PostDraft
+    Post --> PostPublished
+    Post --> PostUnPublished
+    PostDraft --> PostIdDraft
+    PostPublished --> PostIdPublished
+    PostUnPublished --> PostIdUnPublished
