@@ -5,7 +5,7 @@ The **Principal** is the **security context** under which a code is executing. S
 
 ```mermaid
 graph LR
-    PrincipalUser[<strong>User</strong>] --> CanBe(Can be)
+    Principal[<strong>Principal</strong>] --> CanBe(Can be)
     CanBe --> App[<strong>Service</strong>]
     CanBe --> User[<strong>User</strong>]
     CanBe --> Group[<strong>Group</strong>]
@@ -97,3 +97,4 @@ graph TD
 ```
 
 ## Role Model
+
